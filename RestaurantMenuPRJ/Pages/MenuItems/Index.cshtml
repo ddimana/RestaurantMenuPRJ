@@ -1,0 +1,67 @@
+@page
+@model RestaurantMenuPRJ.Pages_MenuItems.IndexModel
+
+@{
+    ViewData["Title"] = "MenuItems";
+}
+
+<h1>Menu Items</h1>
+
+@if (User.IsInRole("Manager") || User.IsInRole("Admin"))
+{
+    <p>
+        <a asp-page="Create" class="btn btn-primary">Create</a>
+    </p>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.MenuItem[0].IsVisible)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MenuItem[0].Note)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MenuItem[0].Dish)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MenuItem[0].MenuSection)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.MenuItem) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsVisible)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Note)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Dish.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MenuSection.Id)
+            </td>
+            <td>
+                    <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a>
+
+                    @if (User.IsInRole("Manager") || User.IsInRole("Admin"))
+                    {
+                        <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                    }
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-page="./Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                    }
+
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

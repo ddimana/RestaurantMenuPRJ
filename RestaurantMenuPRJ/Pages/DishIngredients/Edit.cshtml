@@ -1,0 +1,42 @@
+@page
+@model RestaurantMenuPRJ.Pages_DishIngredients.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>DishIngredient</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="DishIngredient.Id" />
+            <div class="form-group">
+                <label asp-for="DishIngredient.DishId" class="control-label"></label>
+                <select asp-for="DishIngredient.DishId" class="form-control" asp-items="ViewBag.DishId"></select>
+                <span asp-validation-for="DishIngredient.DishId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DishIngredient.IngredientId" class="control-label"></label>
+                <select asp-for="DishIngredient.IngredientId" class="form-control" asp-items="ViewBag.IngredientId"></select>
+                <span asp-validation-for="DishIngredient.IngredientId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DishIngredient.Quantity" class="control-label"></label>
+                <input asp-for="DishIngredient.Quantity" class="form-control" />
+                <span asp-validation-for="DishIngredient.Quantity" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
